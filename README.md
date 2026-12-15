@@ -1,5 +1,9 @@
 # swiss-boundaries-geojson
 
+> [!NOTE]
+> This project is not actively maintained. You can explore and download current
+> Swiss boundaries on [indexmap.ch](https://indexmap.ch).
+
 This code converts the swissBOUNDARIES3D dataset to
 [GeoJSON](https://tools.ietf.org/html/rfc7946)
 and publishes the result to

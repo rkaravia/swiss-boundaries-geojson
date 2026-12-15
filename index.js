@@ -189,6 +189,12 @@ function writeIndex(targetDir) {
             padding: 16px;
           }
 
+          .info-box {
+            padding: 8px;
+            background-color: #fffbd6;
+            border: 1px solid #f4e89a;
+          }
+
           pre {
             background-color: #ddd;
             padding: 8px;
@@ -201,6 +207,11 @@ function writeIndex(targetDir) {
         <p>
           The swissBOUNDARIES3D dataset as GeoJSON.
         </p>
+
+        <div class="info-box">
+          This project is not actively maintained. You can explore and download current Swiss boundaries on
+          <a href="https://indexmap.ch">indexmap.ch</a>.
+        </div>
 
         <h2>License</h2>
 
