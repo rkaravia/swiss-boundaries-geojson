@@ -175,7 +175,13 @@ function writeIndex(targetDir) {
     <html>
       <head>
         <title>${title}</title>
+        <link rel="canonical" href="https://labs.karavia.ch/swiss-boundaries-geojson/">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        <script>
+          if (location.hostname === "gh-pages.karavia.ch") {
+            location.replace("https://labs.karavia.ch/swiss-boundaries-geojson/" + location.hash);
+          }
+        </script>
         <style>
           body {
             max-width: 800px;
