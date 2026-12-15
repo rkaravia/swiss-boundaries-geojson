@@ -34,30 +34,31 @@ const versions = [
   },
 ];
 
-const dataDir = path.resolve(__dirname, "data");
+const cacheDir = path.resolve(__dirname, "cache");
+const outputDir = path.resolve(__dirname, "output");
 
 run();
 
 async function run() {
   for (const { version, url, ...options } of versions) {
-    const downloadDir = path.resolve(dataDir, "download");
+    const downloadDir = path.resolve(cacheDir, "download");
     const file = await download(url, downloadDir);
 
-    const shapefilesDir = path.resolve(dataDir, "shapefiles", version);
+    const shapefilesDir = path.resolve(cacheDir, "shapefiles", version);
     await extract(file, shapefilesDir, options);
 
     const geojsonLv95Dir = path.resolve(
-      dataDir,
+      outputDir,
       "geojson-lv95",
       version
     );
     await convert(shapefilesDir, geojsonLv95Dir, options);
 
-    const geojsonDir = path.resolve(dataDir, "geojson", version);
+    const geojsonDir = path.resolve(outputDir, "geojson", version);
     await reproject(geojsonLv95Dir, geojsonDir);
   }
 
-  writeIndex(dataDir);
+  writeIndex(outputDir);
 }
 
 async function download(url, targetDir) {
@@ -246,6 +247,6 @@ function writeIndex(targetDir) {
 
 function listDir(format, version) {
   return fs
-    .readdirSync(path.resolve(dataDir, format, version))
+    .readdirSync(path.resolve(outputDir, format, version))
     .map((name) => ({ name, path: `${format}/${version}/${name}` }));
 }
